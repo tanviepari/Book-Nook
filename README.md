@@ -1,26 +1,43 @@
-# BookNook
+# Book Nook 2.0
 
-BookNook is a book recommendation web application that helps readers discover books based on their preferences. Users select a **Genre**, **Reading Style**, and **Author Type**, and BookNook recommends books that best match their choices.
+A cozy personal reading corner with a fireside bookshelf and a Gemini-powered AI librarian.
 
 ## Features
 
-* Interactive preference selection
-* Rule-based recommendation engine
-* Dynamic book recommendations from the Open Library API
-* Book covers, author details, publication year, genres, and descriptions
-* Responsive and clean user interface
-* Smooth scrolling and animated interactions
+- **Personal Reading Corner (Home)**: Candlelit study aesthetic with an animated fireplace beside your dynamic wooden bookshelf and live collection count.
+- **Your Shelf (MongoDB)**:
+  - View your collected books as cover cells on wooden shelf rows.
+  - Click any book to view its full details, save personal reading notes, or remove it from your collection.
+  - Add books manually with optional compressed cover image uploads (stored directly in MongoDB) and optional Google Books quick-fill.
+- **Find a Book (AI Librarian)**:
+  - Describe what you want to read in natural language and receive up to 3 tailored recommendations from the Gemini API.
+  - Refine picks conversationally across follow-up turns (chat memory stays in frontend state and clears on refresh or **New Chat**).
+  - Automatically remembers your saved MongoDB shelf so the AI never recommends books you already own.
+  - One-click **Add to Shelf** directly from any recommendation card.
+- **Multi-user Shelves**: Simple username + password registration and login so each reader has their own personal shelf.
 
 ## Tech Stack
 
-* HTML5
-* CSS3
-* JavaScript
-* Open Library API
+- **Frontend**: React, Vite, Tailwind CSS, Lucide Icons
+- **Backend**: Node.js, Express
+- **Database**: MongoDB (Mongoose)
+- **AI**: Google Gemini API (`@google/genai`)
+- **Book Metadata (Optional)**: Google Books API
 
-## API Update
+## Setup
 
-This project was originally built using the **Google Books API**.
-During deployment, the public Google Books API requests consistently returned quota-related errors (`429 RESOURCE_EXHAUSTED` with a daily quota of `0`), even for unauthenticated requests. Since the application is a static site hosted on GitHub Pages and does not use a backend, migrating to the **Open Library API** provided a more reliable and completely free solution without requiring API keys.
-The application's recommendation logic remains API-driven, with recommendations generated using the Open Library Subjects API rather than hardcoded book data.
-
+1. Copy `.env.example` to `.env` in the repository root and set your keys:
+   - `MONGODB_URI` (local MongoDB or MongoDB Atlas connection string)
+   - `GEMINI_API_KEY` (from Google AI Studio)
+   - `GOOGLE_BOOKS_API_KEY` (optional, for cover/metadata enrichment)
+2. Install dependencies:
+   ```bash
+   npm install
+   npm run install:all
+   ```
+3. Run both frontend and backend in development:
+   ```bash
+   npm run dev
+   ```
+   - Frontend: `http://localhost:5173`
+   - Backend API: `http://localhost:5000`
