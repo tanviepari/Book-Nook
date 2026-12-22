@@ -1,4 +1,5 @@
 const SESSION_KEY = "booknook_user_v2";
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
 
 export function getStoredUser() {
   try {
@@ -28,7 +29,7 @@ async function request(path, options = {}) {
     headers["x-user-id"] = user.id;
   }
 
-  const res = await fetch(path, {
+  const res = await fetch(`${API_BASE}${path}`, {
     ...options,
     headers,
   });
