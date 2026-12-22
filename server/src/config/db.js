@@ -41,3 +41,19 @@ export function getDbStatus() {
     error: lastDbError ? lastDbError.message : null,
   };
 }
+
+export async function ensureDb(_req, res, next) {
+  if (getDbStatus().connected) {
+    return next();
+  }
+  try {
+    await connectDB();
+    return next();
+  } catch (error) {
+    return res.status(503).json({
+      error:
+        "Cannot connect to MongoDB. If using MongoDB Atlas, verify your IP address is whitelisted under Network Access and your MONGODB_URI is correct.",
+      details: error.message,
+    });
+  }
+}

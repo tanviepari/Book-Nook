@@ -1,5 +1,6 @@
 import { Router } from "express";
 import mongoose from "mongoose";
+import { connectDB, getDbStatus } from "../config/db.js";
 import { Book } from "../models/Book.js";
 import { User } from "../models/User.js";
 import { getBookRecommendations } from "../services/gemini.js";
@@ -18,19 +19,24 @@ router.post("/recommend", async (req, res, next) => {
       return res.status(400).json({ error: "Please describe what kind of book you are looking for." });
     }
 
-    let shelfBooks = [];
-    const userId = req.header("x-user-id");
+    let shelfBooks = Array.isArray(req.body?.shelfBooks)
+      ? req.body.shelfBooks
+          .filter((b) => b && typeof b.title === "string" && typeof b.author === "string")
+          .map((b) => ({ title: b.title.trim(), author: b.author.trim() }))
+          .slice(0, 200)
+      : [];
 
+    const userId = req.header("x-user-id");
     if (userId && mongoose.Types.ObjectId.isValid(userId)) {
-      const user = await User.findById(userId).select("_id").lean();
-      if (user) {
-        shelfBooks = await Book.find({ userId: user._id }).select("title author").lean();
+      if (!getDbStatus().connected) {
+        await connectDB().catch(() => {});
       }
-    } else if (Array.isArray(req.body?.shelfBooks)) {
-      shelfBooks = req.body.shelfBooks
-        .filter((b) => b && typeof b.title === "string" && typeof b.author === "string")
-        .map((b) => ({ title: b.title.trim(), author: b.author.trim() }))
-        .slice(0, 200);
+      if (getDbStatus().connected) {
+        const user = await User.findById(userId).select("_id").lean();
+        if (user) {
+          shelfBooks = await Book.find({ userId: user._id }).select("title author").lean();
+        }
+      }
     }
 
     const { reply, books } = await getBookRecommendations({

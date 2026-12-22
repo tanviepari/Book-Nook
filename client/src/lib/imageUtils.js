@@ -1,8 +1,8 @@
 /**
- * Compresses an uploaded cover image on an offscreen canvas so it fits comfortably
- * as a base64 data URL inside MongoDB without needing an external file store.
+ * Compresses an uploaded cover image on an offscreen canvas so it loads fast and fits
+ * comfortably as a compact base64 data URL inside MongoDB or localStorage.
  */
-export function compressCoverImage(file, { maxWidth = 340, maxHeight = 500, quality = 0.78 } = {}) {
+export function compressCoverImage(file, { maxWidth = 240, maxHeight = 360, quality = 0.72 } = {}) {
   return new Promise((resolve, reject) => {
     if (!file || !file.type.startsWith("image/")) {
       reject(new Error("Please select an image file (PNG, JPG, or WebP)."));
@@ -35,8 +35,13 @@ export function compressCoverImage(file, { maxWidth = 340, maxHeight = 500, qual
         ctx.fillRect(0, 0, width, height);
         ctx.drawImage(img, 0, 0, width, height);
 
-        const dataUrl = canvas.toDataURL("image/jpeg", quality);
-        resolve(dataUrl);
+        const webpDataUrl = canvas.toDataURL("image/webp", quality);
+        if (webpDataUrl.startsWith("data:image/webp")) {
+          resolve(webpDataUrl);
+          return;
+        }
+
+        resolve(canvas.toDataURL("image/jpeg", quality));
       };
 
       img.src = String(reader.result);

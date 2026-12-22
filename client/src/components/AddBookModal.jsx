@@ -54,10 +54,10 @@ export default function AddBookModal({ isOpen, onClose, onAddBook }) {
       const data = await booksApi.lookup(lookupQuery.trim());
       setLookupResults(data.items || []);
       if (!data.items?.length) {
-        setError("No Google Books matches found — you can still enter details manually below.");
+        setError("No Google Books matches found. You can still enter details manually below.");
       }
     } catch {
-      setError("Lookup unavailable right now — enter your book details manually below.");
+      setError("Lookup unavailable right now. Enter your book details manually below.");
     } finally {
       setLookingUp(false);
     }

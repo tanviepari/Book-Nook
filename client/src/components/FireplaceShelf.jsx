@@ -117,7 +117,7 @@ export default function FireplaceShelf({
                               key={book.id}
                               type="button"
                               onClick={() => onSelectBook(book)}
-                              title={`${book.title} — ${book.author}`}
+                              title={`${book.title} by ${book.author}`}
                               className="group flex flex-col items-center text-center focus:outline-none cursor-pointer"
                             >
                               <div className="relative w-[64px] transition-transform duration-250 group-hover:-translate-y-1.5 group-focus-visible:-translate-y-1.5 sm:w-[74px]">

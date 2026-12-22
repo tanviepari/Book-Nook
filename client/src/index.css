@@ -163,10 +163,9 @@ body {
     radial-gradient(circle at 22% 72%, rgba(255, 146, 56, 0.16), transparent 45%),
     radial-gradient(circle at 80% 18%, rgba(201, 138, 61, 0.1), transparent 42%),
     linear-gradient(180deg, rgba(18, 10, 7, 0.84) 0%, rgba(18, 10, 7, 0.94) 100%),
-    url("/heroBg.png");
+    url("/heroBg.jpg");
   background-size: cover;
   background-position: center;
-  background-attachment: fixed;
 }
 
 @media (max-width: 700px) {
@@ -174,8 +173,7 @@ body {
     background-image:
       radial-gradient(circle at 50% 30%, rgba(255, 146, 56, 0.14), transparent 55%),
       linear-gradient(180deg, rgba(18, 10, 7, 0.86) 0%, rgba(18, 10, 7, 0.95) 100%),
-      url("/heroBgPhone.png");
-    background-attachment: scroll;
+      url("/heroBgPhone.jpg");
   }
 }
 

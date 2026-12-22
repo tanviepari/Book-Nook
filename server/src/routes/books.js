@@ -1,6 +1,7 @@
 import { Router } from "express";
 import mongoose from "mongoose";
 import { Book } from "../models/Book.js";
+import { ensureDb } from "../config/db.js";
 import { requireUser } from "../middleware/requireUser.js";
 import { lookupGoogleBookCover, searchGoogleBooks } from "../services/googleBooks.js";
 
@@ -35,7 +36,7 @@ router.get("/lookup", async (req, res) => {
   res.json({ items });
 });
 
-router.use(requireUser);
+router.use(ensureDb, requireUser);
 
 router.get("/", async (req, res, next) => {
   try {

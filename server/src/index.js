@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import express from "express";
 import cors from "cors";
-import { connectDB, getDbStatus } from "./config/db.js";
+import { connectDB, ensureDb, getDbStatus } from "./config/db.js";
 import authRoutes from "./routes/auth.js";
 import bookRoutes from "./routes/books.js";
 import aiRoutes from "./routes/ai.js";
@@ -34,25 +34,9 @@ app.get("/api/health", (_req, res) => {
   });
 });
 
-async function ensureDb(_req, res, next) {
-  if (getDbStatus().connected) {
-    return next();
-  }
-  try {
-    await connectDB();
-    return next();
-  } catch (error) {
-    return res.status(503).json({
-      error:
-        "Cannot connect to MongoDB. If using MongoDB Atlas, verify your IP address is whitelisted under Network Access and your MONGODB_URI is correct.",
-      details: error.message,
-    });
-  }
-}
-
 app.use("/api/auth", ensureDb, authRoutes);
-app.use("/api/books", ensureDb, bookRoutes);
-app.use("/api/ai", ensureDb, aiRoutes);
+app.use("/api/books", bookRoutes);
+app.use("/api/ai", aiRoutes);
 
 app.use((err, _req, res, _next) => {
   const status = err.status || 500;

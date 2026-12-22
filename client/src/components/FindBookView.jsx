@@ -145,7 +145,7 @@ export default function FindBookView({
             Find Your Next Book
           </h1>
           <p className="mt-1 text-xs italic text-[#d9c6a3]/85 sm:text-sm">
-            Describe a mood, pacing, or world — get up to three tailored picks.{" "}
+            Describe a mood, pacing, or world, and get up to three tailored picks.{" "}
             <span className="text-[#e3ad64]">
               {shelfBooks.length} {shelfBooks.length === 1 ? "book" : "books"}
             </span>{" "}
@@ -176,7 +176,7 @@ export default function FindBookView({
               What are you in the mood to read?
             </h2>
             <p className="mx-auto mt-2 max-w-xl text-sm italic text-[#d9c6a3]/85">
-              Tell the librarian anything — tropes you love, books you finished recently, or the
+              Tell the librarian anything: tropes you love, books you finished recently, or the
               feeling you want while reading by the fire.
             </p>
 
@@ -379,7 +379,7 @@ export default function FindBookView({
           </button>
         </div>
         <p className="mt-1.5 px-1 text-[11px] text-[#d9c6a3]/55">
-          Chat memory stays in this tab only — refreshing or starting a new chat clears it, while
+          Chat memory stays in this tab only. Refreshing or starting a new chat clears it, while
           your saved shelf is always remembered.
         </p>
       </form>
